@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { SalonService } from './salon.service';
 
 @Component({
   selector: 'app-root',
@@ -6,5 +7,11 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent {
-  title = 'AngularServices';
+  constructor(private salonService: SalonService) {}
+
+  getSalonService() {
+    const services = this.salonService.getSalonService();
+    console.log('Salon Services:', services);
+  }
 }
+

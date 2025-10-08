@@ -1,16 +1,31 @@
 import { NgModule } from '@angular/core';
+import { CompAComponent } from './comp-a/comp-a.component';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppComponent } from './app.component';
+import { SalonService } from './salon.service';
+import { CompBComponent } from './comp-b/comp-b.component';
+
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    CompAComponent,
+    CompBComponent
+  
   ],
   imports: [
     BrowserModule
   ],
-  providers: [],
+ providers: [SalonService],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {
+   constructor(private salonService: SalonService) {}
+
+  getSalonService() {
+    const services = this.salonService.getSalonService();
+    console.log('Salon Services:', services);
+  }
+}
+ 
