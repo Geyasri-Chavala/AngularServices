@@ -5,7 +5,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppComponent } from './app.component';
 import { SalonService } from './salon.service';
 import { CompBComponent } from './comp-b/comp-b.component';
-
+import { LocationService } from './location.service'; 
 
 @NgModule({
   declarations: [
@@ -17,7 +17,7 @@ import { CompBComponent } from './comp-b/comp-b.component';
   imports: [
     BrowserModule
   ],
- providers: [SalonService],
+ providers: [SalonService, LocationService],
   bootstrap: [AppComponent]
 })
 export class AppModule {

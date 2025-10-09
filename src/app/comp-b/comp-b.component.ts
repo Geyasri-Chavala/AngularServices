@@ -18,6 +18,35 @@ export class CompBComponent {
     getSalonService() {
       this.Salonproducts = this.salonService.getSalonService();
       console.log(this.Salonproducts);
+    } 
 
-}
+    SalonLocations:string[]=[];
+    getSalonLocations() {
+      this.SalonLocations = this.salonService.getSalonLocationsList();
+      console.log(this.SalonLocations);
+    }
+
+
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 }
