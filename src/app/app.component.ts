@@ -1,17 +1,16 @@
 import { Component } from '@angular/core';
-import { SalonService } from './salon.service';
+import { SwiggyFoodServices } from './swiggyfood.services';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+  styleUrls: ['./app.component.css'],
+  providers: [SwiggyFoodServices]
 })
 export class AppComponent {
-  constructor(private salonService: SalonService) {}
+  constructor() {}
 
-  getSalonService() {
-    const services = this.salonService.getSalonService();
-    console.log('Salon Services:', services);
+  
   }
-}
+
 

@@ -1,12 +1,3 @@
-<button (click)="getSalonService()">Get SalonService</button>
-
-<ng-container *ngfor="let slot of availableSlots">
-    <p>{{slot}}</p>
-</ng-container> 
-
-<hr>
-
-<div 
-(click)="GetLocationsList()" 
-style="background-color: green; display: inline;">GetLocation</div>
-  
+<ul>
+    <li *ngFor="let item of foodItems">{{ item }}</li>
+</ul>

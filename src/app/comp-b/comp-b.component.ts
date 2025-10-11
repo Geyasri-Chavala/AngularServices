@@ -1,52 +1,40 @@
 import { Component } from '@angular/core';
-import { SalonService } from '../salon.service';
+import { SwiggyFoodServices } from '../swiggyfood.services';
+
 
 @Component({
   selector: 'app-comp-b',
   templateUrl: './comp-b.component.html',
-  styleUrls: ['./comp-b.component.css']
+  styleUrls: ['./comp-b.component.css'],
+  providers: [SwiggyFoodServices]
 })
-export class CompBComponent {
-  constructor(public salonService : SalonService) {
+export class CompBComponent{
+foodItems: string[] = [];
 
-    this.salonService.paymentMessanger.subscribe((result:string) => {
-      console.log(result);
-    })
-
-   }
-   Salonproducts:string[]=[];
-    getSalonService() {
-      this.Salonproducts = this.salonService.getSalonService();
-      console.log(this.Salonproducts);
-    } 
-
-    SalonLocations:string[]=[];
-    getSalonLocations() {
-      this.SalonLocations = this.salonService.getSalonLocationsList();
-      console.log(this.SalonLocations);
-    }
-
-
+  constructor(public swiggy: SwiggyFoodServices) {
+   
+    this.foodItems = this.swiggy.getFoodItems();
+  }
     
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

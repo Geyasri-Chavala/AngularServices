@@ -3,9 +3,10 @@ import { CompAComponent } from './comp-a/comp-a.component';
 import { BrowserModule } from '@angular/platform-browser';
 
 import { AppComponent } from './app.component';
-import { SalonService } from './salon.service';
+
 import { CompBComponent } from './comp-b/comp-b.component';
-import { LocationService } from './location.service'; 
+import { SwiggyFoodServices } from './swiggyfood.services';
+ 
 
 @NgModule({
   declarations: [
@@ -17,15 +18,12 @@ import { LocationService } from './location.service';
   imports: [
     BrowserModule
   ],
- providers: [SalonService, LocationService],
+ providers: [SwiggyFoodServices],
   bootstrap: [AppComponent]
 })
 export class AppModule {
-   constructor(private salonService: SalonService) {}
+   constructor() {}
 
-  getSalonService() {
-    const services = this.salonService.getSalonService();
-    console.log('Salon Services:', services);
-  }
+  
 }
  

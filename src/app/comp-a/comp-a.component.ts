@@ -1,36 +1,22 @@
 import { Component } from '@angular/core';
-import { SalonService } from '../salon.service';
+import { SwiggyFoodServices } from '../swiggyfood.services';
 
-// created the service in app.module.ts 
-// registered the service 
-// injected the service in the constructor of this component
 
 
 @Component({
   selector: 'app-comp-a',
   templateUrl: './comp-a.component.html',
-  styleUrls: ['./comp-a.component.css']
+  styleUrls: ['./comp-a.component.css'],
+  // providers: [SwiggyFoodServices]
 })
 export class CompAComponent {
+foodItems: string[] = [];
 
-SalonService:string[] = [];  // to hold the array of salon service
-  constructor(public salonService: SalonService) {
-}
+  constructor(public swiggy: SwiggyFoodServices) {}
 
-getSalonService() {
-  this.SalonService=this.salonService.getSalonService(); // "SalonC" "SalonG" "SalonS"
-  console.log(this.SalonService);
-}
+    ngOnInit(): void {
+    this.foodItems = this.swiggy.getFoodItems();
 
 
-// want to send athis data to comp-a to comp-b using service 
-
-paymentTransaction() {
-  let amount = 5000;
-  this.salonService.paymentDetails(amount.toString());
-
-
-}
-
-
-}
+    }
+  }
